@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Jorge Sánchez. Manual de Gestión de Bases de Datos. Diseño lógico de bases de datos relacionales</title>
+    <script src="https://use.typekit.net/cgm1lsq.js"></script>
+    <script>try{Typekit.load({ async: true });}catch(e){}</script>
+    <link rel="stylesheet" href="../../lib/perfect-scrollbar.min.css">
+    <link rel="stylesheet" href="/css/manual.css?f=20241031">
+</head>
+<body>
+<div id="mail">
+    <div id="formularioMail">
+        <p><a href="#"><img src="../../img/cerrar.png" alt="Cerrar" id="cerrarMail"></a></p>
+        <h1>Enviar mensaje</h1>
+        <form action="#" id="formMail" method="POST">
+            <input type="nombre" name="nombre" id="nombre" placeholder="nombre y apellidos" required>
+            <input type="email" name="email" id="email" placeholder="tu email" required>
+            <input type="asunto" placeholder="asunto" name="asunto" id="asunto" required>
+            <textarea name="contenido" id="contenido" cols="30" rows="5" placeholder="texto del mensaje" required></textarea>
+            <button>ENVIAR</button>
+        </form>
+    </div>
+</div>
+<div id="btMenu">
+    <div id="franja1" class="franja"></div>
+    <div id="franja2" class="franja"></div>
+    <div id="franja3" class="franja"></div>
+</div>
+
+<div id="barraSocial">
+    <a href="https://twitter.com/jorgesancheznet">
+        <img src="../../img/twitter.png" alt="twitter" class="btSocial" title="jorgesancheznet en twitter">
+    </a>
+    <a href="https://facebook.com/jorgesancheznet">
+        <img src="../../img/facebook.png" alt="FaceBook" class="btSocial" title="jorgesancheznet en facebook">
+    </a>
+    <a href="https://youtube.com/jorgesancheznet">
+        <img src="../../img/youtube.png" alt="You Tube" class="btSocial" title="jorgesancheznet en YouTube">
+    </a>
+    <a href="https://github.com/jorgesancheznet">
+        <img src="../../img/github.png" alt="Git Hub" class="btSocial" title="jorgesancheznet en GitHub">
+    </a>
+    <a href="#" id="btMail" class="enlaceMail">
+        <img src="../../img/mail.png" alt="Enviar email" class="btSocial" title="Enviar email">
+    </a>
+</div>
+
+
+<header>
+    <div id="logo">
+        <a href="/">
+        <img src="../../img/logo.png" alt="JorgeSanchez.net logo" id="iLogo1">
+        <img src="../../img/logoMini.png" alt="JorgeSanchez.net logo" id="iLogo2">
+        </a>
+    </div>
+</header>
+
+<section id="cuerpo">
+    <h1 class="superPrincipal">Manual de Gestión de Bases de Datos</h1>
+    <h1 class="titulo1"><span class="numero0">[4] </span><br>Diseño lógico de bases de datos relacionales</h1>
+    <div class="publicidadManual">
+        <h6>Publicidad</h6>
+        <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+        <!-- Manual -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-5327277099095933"
+             data-ad-slot="9139418007"
+             data-ad-format="auto"></ins>
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+    
+
+<div id="_idContainer032" class="Marco-de-texto-b-sico">
+    <h2 class="titulo2"><span class="numero2">[4.1] </span><a id="_idTextAnchor000"></a>introducción</h2>
+    <p class="Normal2">Diseñar bases de datos es un proceso metódico que parte del esquema conceptual. Pero que luego requiere realizar al menos dos esquemas más para acercarnos a la forma final en la que el ordenador representará la base de datos. El diagrama comentado en los apartados anteriores es el siguiente:</p>
+    <p class="Normal2">En esta unidad partiremos de un esquema conceptual (de tipo Entidad/Relación) ya creado para conseguir el siguiente esquema que será el esquema relacional. Por supuesto suponemos que necesitamos una base de datos de tipo relacional (de otro modo necesitaremos otro modelo lógico).</p>
+    <p class="Normal">El esquema interno (que sería el siguiente a realizar) se verá en posteriores unidades. En el caso de este manual, será un esquema compatible con el sistema de bases de datos de <strong class="Negritta">Oracle</strong>.</p>
+    <h2 class="titulo2"><span class="numero2">[4.2] </span><a id="_idTextAnchor001"></a>representación de esquemas de bases de datos relacionales</h2>
+    <h3 class="titulo3"><span class="numero3">[4.2.1]</span><a id="_idTextAnchor002"></a>forma clásica de representación</h3>
+    <p class="Normal2">La manera clásica de representar esquemas relacionales es usando esta notación:</p>
+    <table id="table003" class="tabla-codigo">
+        <colgroup>
+            <col />
+        </colgroup>
+        <tbody>
+            <tr class="tabla-codigo">
+                <td class="tabla-codigo celda-sintaxis celda-codigo">
+                    <pre class="sintaxis">TABLA(Columna1, Columna2,….)</pre>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="Normal2">En la que además las claves primarias se representan subrayadas y las alternativas con un subrayado discontinuo.  </p>
+    <p class="Normal2">Ejemplo:</p>
+    <table id="table004" class="tabla-codigo">
+        <colgroup>
+            <col />
+        </colgroup>
+        <tbody>
+            <tr class="tabla-codigo">
+                <td class="tabla-codigo celda-codigo">
+                    <pre class="codigo">PIEZAS(Tipo, Modelo, Nombre, Apellido1, Apellido2)</pre>
+                    <pre class="codigo">EMPRESAS(CIF,  Cod_Empresa, Nombre, Dirección)</pre>
+                    <pre class="codigo">SUMINISTROS(Tipo,Modelo, Cod_Empresa, Precio)</pre>
+                    <pre class="codigo">EXISTENCIAS(Tipo, Modelo, N_Almacen, Cantidad<strong class="Negritta">)</strong></pre>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="Normal">Además se pueden indicar con otros símbolos las restricciones de unicidad (UNIQUE) y de obligatoriedad (NOT NULL).</p>
+    <pre class="codigo">En ese tipo de esquemas es difícil ver las relaciones en los datos, algo que sí se ve muy bien en los esquemas entidad relación. Por ello se suelen complementar los esquemas clásicos con líneas y diagramas que representan esa información.</pre>
+    <h3 class="titulo3"><span class="numero3">[4.2.2]</span><a id="_idTextAnchor003"></a>grafos relacionales</h3>
+    <p class="Normal">Es un esquema relacional en el que hay líneas que enlazan las claves principales con las claves secundarias para representar mejor las relaciones. A veces se representa en forma de nodos de grafos y otras se complementa el clásico. </p>
+    <p class="Normal">Ejemplo:</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/grafo-relacional.png" alt="" /></p>
+    <h3 class="titulo3"><span class="numero3">[4.2.3]</span><a id="_idTextAnchor004"></a>esquemas relacionales derivados del modelo entidad/relación</h3>
+    <p class="Normal2">Hay quien los llama <strong class="Negritta">esquemas entidad/relación relacionales</strong> por su similitud con los esquemas entidad/relación. Lo cierto es que intentan representar todo lo que los esquemas conceptuales son capaces de representar y adaptarlo a las premisas del Modelo Relacional.</p>
+    <p class="Normal2">Sin embargo la mayoría no son capaces de representar lo mismo que el modelo entidad/relación de Chen, la razón estriba en que el modelo relacional no tiene tantas formas de relación. Por ello el modelo entidad/relación debe de seguir siendo una referencia que implicará crear restricciones apropiadas para reflejar la profundidad de las relaciones del modelo conceptual.</p>
+    <h4 class="titulo4"><span class="numeroOculto">15</span>notación de patas de gallo</h4>
+    <p class="Normal2">Quizá la forma más popular en todo tipo de herramientas CASE para representar esquemas relacionales es la notación de <strong class="Negritta">patas de gallo</strong> (<em class="cursiva">crow’s foot</em> es el término con el que se conoce en inglés) utilizado en diversas metodologías y herramientas de trabajo como la notación <strong class="Negritta">Barker</strong><span class="numeroPie"><span id="footnote-002-backlink"><a class="_idFootnoteLink _idGenColorInherit" href="diseno-logico-relacional.html#footnote-002">1</a></span></span> (utilizada en gran medida por la propia empresa Oracle), en la metodología <strong class="Negritta">SSADM</strong><span class="numeroPie"><span id="footnote-001-backlink"><a class="_idFootnoteLink _idGenColorInherit" href="diseno-logico-relacional.html#footnote-001">2</a></span></span>, en la metodología <strong class="Negritta">Information Engineering</strong> (<em class="cursiva">Ingeniería de la Información</em>) y en otras metodologías y notaciones formales. Además está presente en la mayoría de herramientas CASE. </p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/1.png" alt="" /></p>
+    <p class="Normal2">De hecho es una mezcla entre los esquemas relacionales y los entidad/relación. Hoy en día se utiliza mucho, en especial por las herramientas CASE de creación de diseños de bases de datos. </p>
+    <p class="Normal">En el diagrama anterior (<a href="">Ilustración 41</a>) se puede examinar un modelo sencillo estilo pata de gallo. En estos diagramas la cardinalidad máxima <em class="cursiva">n </em> se dibuja con las famosas patas de gallo, la cardinalidad mínima de tipo <em class="cursiva">cero</em> con un círculo y la cardinalidad de tipo <em class="cursiva">uno</em> con una barra vertical. El hecho de que <em class="cursiva">suministros</em> y <em class="cursiva">existencias</em> tengan las esquinas redondeadas es para remarcar que representan relaciones entre entidades (no siempre se remarca).</p>
+    <p class="Normal">En cualquier caso tampoco hay un estándar unánimemente aceptado para este tipo de notación.</p>
+    <h4 class="titulo4"><span class="numeroOculto">16</span>notación de estilo Access</h4>
+    <p class="Normal2"><img src="diseno-logico-relacional-web-resources/image/2.png" alt="" /></p>
+    <p class="Normal2">Se ha hecho muy popular la forma de presentar esquemas relacionales del programa Microsoft Access, la cual se puede observar en la <a href="">Ilustración 42</a>.</p>
+    <p class="Normal2">Es otra forma muy clara de representar relaciones y cardinalidades (aunque tiene problemas para representar relaciones de dos o más atributos como se observa en la <a href="">Ilustración 42</a>).</p>
+    <h4 class="titulo4"><span class="numeroOculto">17</span>completando esquemas</h4>
+    <p class="Normal">Sin duda los esquemas más completos son los que reflejan no sólo las cardinalidades sino también todas las restricciones (e incluso los tipos de datos, aunque esto ya es una competencia del esquema interno). Véase el esquema de la <a href="">Ilustración 43</a>. En ese esquema los símbolos funcionan de esta forma:</p>
+    <table id="table005" class="tabla-manual">
+        <colgroup>
+            <col />
+            <col />
+            <col />
+        </colgroup>
+        <tbody>
+            <tr class="tabla-manual">
+                <td class="tabla-manual cabecera-tabla primera-celda-tabla">
+                    <p class="cabeceraTabla">Símbolo</p>
+                </td>
+                <td class="tabla-manual cabecera-tabla celda-normal">
+                    <p class="cabeceraTabla">Ejemplo</p>
+                </td>
+                <td class="tabla-manual cabecera-tabla celda-normal">
+                    <p class="cabeceraTabla">Significado</p>
+                </td>
+            </tr>
+            <tr class="tabla-manual">
+                <td class="tabla-manual primera-celda-tabla">
+                    <p class="Normal"><span class="carNormal2">Subrayado</span></p>
+                </td>
+                <td class="tabla-manual celda-normal">
+                    <p class="Normal">DNI</p>
+                </td>
+                <td class="tabla-manual celda-normal">
+                    <p class="Normal">Clave principal</p>
+                </td>
+            </tr>
+            <tr class="tabla-manual">
+                <td class="tabla-manual primera-celda-tabla">
+                    <p class="Normal"><span class="carNormal2">Subrayado</span><em class="cursiva"> </em><span class="carNormal2">discontinuo</span></p>
+                </td>
+                <td class="tabla-manual celda-normal">
+                    <p class="Normal">Clave2</p>
+                </td>
+                <td class="tabla-manual celda-normal">
+                    <p class="Normal">Clave alternativa</p>
+                </td>
+            </tr>
+            <tr class="tabla-manual">
+                <td class="tabla-manual primera-celda-tabla">
+                    <p class="Normal"><span class="carNormal2">º</span></p>
+                </td>
+                <td class="tabla-manual celda-normal">
+                    <p class="Normal">Nombre º</p>
+                </td>
+                <td class="tabla-manual celda-normal">
+                    <p class="Normal">No admite valores nulos (restricción <strong class="Negritta">NOT</strong><em class="cursiva"> </em><strong class="Negritta">NULL</strong>)</p>
+                </td>
+            </tr>
+            <tr class="tabla-manual">
+                <td class="tabla-manual primera-celda-tabla">
+                    <p class="Normal"><span class="carNormal2">*</span></p>
+                </td>
+                <td class="tabla-manual celda-normal">
+                    <p class="Normal">Nombre *</p>
+                </td>
+                <td class="tabla-manual celda-normal">
+                    <p class="Normal">No admite duplicados (restricción <strong class="Negritta">UNIQUE</strong>)</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="Normal">Además los campos que están el final de una flecha son claves secundarias.</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/3.png" alt="" /></p>
+    <p class="Normal2">En el esquema anterior las flechas representan cardinalidades <em class="cursiva">n</em> y los círculos cardinalidades de tipo <em class="cursiva">cero</em>. Las de tipo <em class="cursiva">uno</em> no tienen ningún símbolo asignado. A este tipo de diagramas (los de flechas y ceros) se les llama diagramas en <strong class="Negritta">notación Bachman</strong>.</p>
+    <p class="Normal">En muchas <strong class="Negritta">herramientas CASE</strong>, los diagramas relacionales suelen representar las restricciones con letras. De hecho, esta notación es la más habitual actualmente puesto que son las más completas. Aunque visualmente ocupen más espacio.</p>
+    <p class="Normal2">Ejemplo de notación en pata de gallo con las restricciones usando abreviaturas:</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/4.png" alt="" /></p>
+    <p class="Normal2">En este caso los símbolos <strong class="Negritta">PK </strong>significan <em class="cursiva">Primary Key</em> (clave principal), <strong class="Negritta">FK</strong> es <em class="cursiva">Foreign Key </em>(clave secundaria) <strong class="Negritta">UK </strong>(o simplemente U)<strong class="Negritta"> </strong>es<strong class="Negritta"> </strong><em class="cursiva">Unique </em>(unicidad) y <strong class="Negritta">CK</strong> es restricción de validación (<em class="cursiva">check</em>). Los números sirven para aclarar los atributos que forman parte de la restricción. Así sabemos que en la tabla de <em class="cursiva">prestamos,</em> <em class="cursiva">dni</em> forma una clave foránea y <em class="cursiva">n_copia </em>otra distinta; y que <em class="cursiva">fecha_prestamo, dni</em> y <em class="cursiva">n_copia</em> forman juntos una restricción de unicidad.</p>
+    <h2 class="titulo2"><span class="numero2">[4.3] </span><a id="_idTextAnchor005"></a>conversión de esquemas conceptuales entidad/relación a esquemas lógicos relacionales</h2>
+    <h3 class="titulo3"><span class="numero3">[4.3.1]</span><a id="_idTextAnchor006"></a>transformación de las entidades fuertes</h3>
+    <p class="Normal2">Como norma base, las entidades fuertes del modelo Entidad Relación son transformadas al modelo relacional siguiendo estas instrucciones:</p>
+    <ul>
+        <li class="punto"><strong class="Negritta">Entidades.</strong> Las entidades pasan a ser tablas</li>
+        <li class="punto"><strong class="Negritta">Atributos</strong>. Los atributos pasan a ser columnas o atributos de la tabla.</li>
+        <li class="punto"><strong class="Negritta">Identificadores principales</strong>. Pasan a ser claves primarias.</li>
+        <li class="punto"><strong class="Negritta">Identificadores alternativos</strong>. Pasan a ser claves alternativas (tendrán restricciones <strong class="Negritta">UNIQUE </strong>y <strong class="Negritta">NOT NULL</strong>.</li>
+    </ul>
+    <p class="Normal2">En este esquema se explica de forma más visual la transformación</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/5.png" alt="" /></p>
+    <h3 class="titulo3"><span class="numero3">[4.3.2]</span><a id="_idTextAnchor007"></a>transformación de relaciones</h3>
+    <p class="Normal2">Las relaciones no son tan sencillas de transformar. El modelo relacional no tiene la capacidad de representar tantos tipos de relaciones como en el esquema entidad/relación. </p>
+    <p class="Normal2">Hay que diferenciar cada tipo de relación. Por ello se estudian a continuación todos los casos</p>
+    <h4 class="titulo4"><span class="numeroOculto">18</span>relaciones varios a varios</h4>
+    <p class="Normal2">En las relaciones varios a varios (son aquellas que tienen <em class="cursiva">n</em> a <em class="cursiva">n</em> en la cardinalidad mayor, la cardinalidad menor no cuenta para esta situación), la relación se transforma en una tabla cuyos atributos son: </p>
+    <ul>
+        <li class="punto">Los atributos de la relación</li>
+        <li class="punto">Los atributos que son claves principales de las entidades relacionadas. Estos atributos formarán (juntos) la clave principal de la nueva tabla y además cada uno de ellos será clave externa respecto a la tabla en la que son clave principal.</li>
+        <li class="punto">Las cardinalidades mínimas se anotan en el nuevo diseño (aunque no implican añadir ninguna relación en las tablas)</li>
+    </ul>
+    <p class="Normal">Hay que tener cuidado con las cardinalidades mínimas. La razón, es que en el dibujo final, lo que era una sola relación se convierte en dos relaciones, ya que lo que se indican en un diagrama relacional son las relaciones entre las tablas y ahora habrá tres tablas.</p>
+    <p class="Normal">La tabla que representa la relación contendrá a su izquierda y derecha la nueva cardinalidad.</p>
+    <p class="Normal">Todos los casos se exponen a continuación:</p>
+    <ul>
+        <li class="punto"><strong class="Negritta">Relación (1,n) a (1,n)</strong>. Se convierte en dos relaciones (1,1) a (1,n)</li>
+    </ul>
+    <h4 class="titulo4"><span class="numeroOculto">19</span><img src="diseno-logico-relacional-web-resources/image/6.png" alt="" /></h4>
+    <ul>
+        <li class="punto"><strong class="Negritta">Relación (1,n) a (0,n)</strong>. Se transforma en una relación (1,1) a (1,n) y en otra (1,1) a (0,n). Como en el entidad relación las cardinalidades se colocan al lado de las entidades y ahora se colocan en las tablas, habrá que tener en cuenta que ahora las cardinalidades se colocan más cerca que antes, lo que provoca que se crucen las cardinalidades. <p class="sinpunto">Se ve más claro este efecto en el dibujo siguiente en el que se ha dibujado una flecha morada señalado donde estaba antes la cardinalidad mínima de cero y donde aparece ahora.</p></li>
+    </ul>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/7.png" alt="" /></p>
+    <ul>
+        <li class="punto"><strong class="Negritta">Relación (0,n) a (0,n)</strong>. Se convierte en dos relaciones (1,1) a (0,n)</li>
+    </ul>
+    <h4 class="titulo4"><span class="numeroOculto">20</span><img src="diseno-logico-relacional-web-resources/image/8.png" alt="" /></h4>
+    <h4 class="titulo4"><span class="numeroOculto">21</span>relaciones de orden <em class="cursiva">n</em></h4>
+    <p class="Normal2">Las relaciones ternarias, cuaternarias y <em class="cursiva">n-arias</em> que unen más de dos entidades, se transforman en una tabla que contiene los atributos de la relación, más los identificadores de las entidades relacionadas. La clave principal la forman todos los identificadores juntos.</p>
+    <p class="Normal">En este caso la cardinalidad mínima no varía en lo más mínimo el resultado, aunque sí habría que tenerla en cuenta, su cálculo es excesivamente complicado por lo que no se interpreta en este manual (insistiendo en la escasa o inclusa nula influencia que tienen en el esquema final).</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/9.png" alt="" />relaciones uno a varios </p>
+    <p class="Normal2">Las relaciones binarias de tipo uno a varios (sólo una cardinalidad máxima vale <em class="cursiva">n</em>) no requieren ser transformadas en una tabla en el modelo relacional. En su lugar la tabla del lado <em class="cursiva">varios</em> (<strong class="Negritta">tabla relacionada</strong>) incluye como clave externa<span class="numeroPie"><span id="footnote-000-backlink"><a class="_idFootnoteLink _idGenColorInherit" href="diseno-logico-relacional.html#footnote-000">3</a></span></span> el identificador de la entidad del lado <em class="cursiva">uno</em> (<strong class="Negritta">tabla principal</strong>).</p>
+    <p class="Normal">La cardinalidad mínima hay que revisarla bien ya que en caso de que la clave externa se relacione obligatoriamente con la principal (cardinalidad mínima de uno), habrá que indicar una restricción de tipo NOT NULL para indicar esa situación.</p>
+    <p class="Normal">Se describen todas las posibilidades de forma gráfica.</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/10.png" alt="" /></p>
+    <p class="Normal2"><img src="diseno-logico-relacional-web-resources/image/11.png" alt="" /></p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/12.png" alt="" /></p>
+    <h4 class="titulo4"><span class="numeroOculto">22</span><img src="diseno-logico-relacional-web-resources/image/13.png" alt="" /></h4>
+    <h4 class="titulo4"><span class="numeroOculto">23</span>relaciones uno a uno</h4>
+    <p class="Normal2">En el caso de las relaciones entre dos entidades con todas las cardinalidades a 1; hay dos posibilidades:</p>
+    <ul>
+        <li class="punto">Colocar la clave de una de las entidades como clave externa de la otra tabla (da igual cuál), teniendo en cuenta que dicha clave será <strong class="Negritta">clave alternativa </strong>además de ser clave secundaria.</li>
+        <li class="punto">Generar una única tabla con todos los atributos de ambas entidades colocando como <strong class="Negritta">clave principal</strong> cualquiera de las claves de las dos entidades. La otra clave será marcada como <strong class="Negritta">clave alternativa</strong>. El nombre de la tabla sería el de la entidad más importante desde el punto de vista conceptual.</li>
+    </ul>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/14.png" alt="" /></p>
+    <p class="caption">relaciones cero a uno</p>
+    <p class="Normal2">Se trata de relaciones entre dos entidades con cardinalidad máxima de 1 en ambas direcciones, pero en una de ellas la cardinalidad mínima es 0. En este caso la solución difiere respecto a la anterior solución. No conviene generar una única tabla ya que habría numerosos valores nulos en la tabla (debido a que hay ejemplares que no se relacionan en las dos tablas).</p>
+    <p class="Normal">La solución pasa por generar dos tablas: una para cada entidad. En la tabla con cardinalidad 0, se coloca como clave secundaria, la clave principal de la otra (dicha clave secundaria será, además,  clave alternativa de esa tabla):</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/15.png" alt="" /></p>
+    <h4 class="titulo4"><span class="numeroOculto">24</span>relaciones cero a cero</h4>
+    <p class="Normal2">En el caso de que en ambos extremos nos encontremos con relaciones 0 a 1, entonces la solución es la misma, pero la clave que se copia en la tabla para ser clave secundaria, debe de ser tomada de la entidad que se relacione más con la otra (la que esté más cerca de tener la cardinalidad 1 a 1 en el otro extremo). Dicha clave secundaria, en este caso, no será clave alternativa (pero sí tendrá restricción de unicidad, ya que sus valores no se repiten).</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/16.png" alt="" /></p>
+    <p class="Normal2">La razón de este movimiento es cuanto más cerca esté del valor “uno” la cardinalidad mínima, menos huecos vacíos dejaremos en las tablas (base de datos, por lo tanto, más eficiente).</p>
+    <p class="Normal">En la clave secundaria no se indica ninguna restricción NOT NULL, ya que no todos los datos se relacionan.</p>
+    <h4 class="titulo4"><span class="numeroOculto">25</span>relaciones recursivas</h4>
+    <p class="Normal">Las relaciones recursivas se tratan de la misma forma que las otras, sólo que hay que imaginar que la tabla se divide en dos, una por cada rol. Teniendo en cuenta eso, la solución es idéntica a lo ya resuelto en los casos anteriores sólo que es una sola tabla la participante. </p>
+    <p class="Normal">Es fácil confundirse en este tipo de relaciones por lo que hay que imaginarse esta situación:</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/17.png" alt="" /></p>
+    <p class="Normal">Visto de esa forma se trabaja como si la entidad en realidad fueran dos distintas (en realidad no lo es), una por cada rol. De esa forma es más fácil considerar la transformación.</p>
+    <p class="Normal">El esquema completa de transformación de relaciones recursivas es el siguiente:</p>
+    <div>
+        <div id="_idContainer025">
+            <div id="_idContainer023" class="imagen">
+                <img src="diseno-logico-relacional-web-resources/image/recursiva.png" alt="" />
+            </div>
+            <div id="_idContainer024" class="marcoEpigrafe">
+                <p class="epigrafe"><span class="numeroEpigrafe">Ilustración 58. </span>Exposición de todas las posibles relaciones recursivas de tipo “1 a n” y “n a n”  y su solución al pasarle a un diagrama relacional</p>
+            </div>
+        </div>
+    </div>
+    <p class="Normal">En el caso de las relaciones recursivas con cardinalidades máximas de 1 a 1 hay que tomar más precauciones, ya que es más fácil equivocarse:</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/18.png" alt="" /></p>
+    <h3 class="titulo3"><span class="numero3">[4.3.3]</span><a id="_idTextAnchor008"></a>entidades débiles</h3>
+    <p class="Normal2">Toda entidad débil incorpora una relación implícita con una entidad fuerte de tipo 1 a n. Por ello simplemente se pasa como tabla la entidad fuerte y la débil, bastará con añadir como atributo y clave foránea en la entidad débil, el identificador de la entidad fuerte.</p>
+    <p class="Normal2"><img src="diseno-logico-relacional-web-resources/image/19.png" alt="" /></p>
+    <p class="Normal">En ocasiones el identificador de la entidad débil tiene como parte de su identificador al identificador de la entidad fuerte (por ejemplo si para identificar líneas de factura utilizamos el <em class="cursiva">número de línea</em> y <em class="cursiva">el número de factura</em>, clave de la entidad <em class="cursiva">factura</em>). En esos casos no hace falta añadir de nuevo como clave externa el identificador de la entidad fuerte.</p>
+    <p class="Normal">El paso se expresa en el siguiente esquema:</p>
+    <p class="Normal"><img src="diseno-logico-relacional-web-resources/image/20.png" alt="" /></p>
+    <h3 class="titulo3"><span class="numero3">[4.3.4]</span><a id="_idTextAnchor009"></a>relaciones ISA</h3>
+    <p class="Normal2">En el caso de las relaciones ISA, se siguen estas normas:</p>
+    <p class="Numeros"><span class="numeroNumero">[1]</span>Cada entidad de las relaciones ISA (sin importar si es super o subentidad) se convierte en una tabla que contendrá cada uno de los atributos de la entidad (en el caso de que la ISA sea de tipo total, se podría incluso no hacer una tabla para la superentidad y pasar todos sus atributos a sus subentidades, pero no es recomendable porque dificulta el trabajo en la base de datos y además refleja peor este tipo de relación).</p>
+    <p class="Numeros"><span class="numeroNumero">[2]</span>Si las subentidades no tienen clave propia, se colocará como clave, la clave de su superentidad. Esta clave heredada será clave externa (<em class="cursiva">foreign key</em>), además de clave principal.</p>
+    <p class="Numeros"><span class="numeroNumero">[3]</span>En el caso de que las subentidades tengan clave principal propia. Se colocará en las subentidades el  identificador de la superentidad como clave externa que además será clave alternativa.</p>
+    <div>
+        <div id="_idContainer031">
+            <div id="_idContainer029" class="imagen">
+                <img src="diseno-logico-relacional-web-resources/image/isa.png" alt="" />
+            </div>
+            <div id="_idContainer030" class="marcoEpigrafe">
+                <p class="epigrafe"><span class="numeroEpigrafe">Ilustración 62. </span>Entidad débil cuyo identificador contiene el de la entidad fuerte. En este caso se usa esa columna como clave externa (no se requiere añadir de nuevo el identificador de la tabla principal)</p>
+            </div>
+        </div>
+    </div>
+    <p class="Numeros"><span class="numeroNumero">[4]</span>Que la relación ISA sea exclusiva o no, no cambia el esquema relacional, pero sí habrá que tenerlo en cuenta para las restricciones futuras en el esquema interno (casi siempre se realizan mediante triggers), ya que en las exclusivas no puede haber repetición de la clave de la superentidad en ninguna subentidad (por ello si es posible se sigue dibujando el arco en este esquema).</p>
+    <p class="Numeros"><span class="numeroNumero">[5]</span>No varía el resultado porque la relación ISA sea total o parcial; el modelo relacional no tiene capacidad para marcar esa posibilidad. Pero es interesante tenerlo en cuenta (se suele añadir un comentario al diseño relacional para posibles restricciones, nuevamente mediante triggers, a crear)</p>
+    <h3 class="titulo3"><span class="numero3">[4.3.5]</span><a id="_idTextAnchor010"></a>notas finales</h3>
+    <p class="Normal2">El modelo conceptual entidad/relación es el verdadero mapa de la base de datos. Y en todo momento hay que mantenerlo dentro de la documentación de la base de datos ya que refleja aspectos que, desgraciadamente, el modelo relacional no puede. </p>
+    <p class="Normal">Sin embargo el modelo relacional concreta aspectos de los datos muy importantes, como son las restricciones. Tiene además la virtud de que se entiende muy bien (sigue siendo muy conceptual) ya que es más simple</p>
+    <p class="Normal">En definitiva ambos esquemas son fundamentales para todo profesional de la base de datos; por ello muchas empresas utilizan un esquema híbrido relacional que refleja también aspectos del modelo conceptual (la mayoría de las herramientas CASE llaman a esos esquemas, esquemas <strong class="Negritta">ERD</strong> (de <em class="cursiva" lang="en-US">Entity Relationship Diagram</em>) aunque son más relacionales que conceptuales de tipo Entidad/Relación).</p>
+    <p class="Normal">Sin embargo, la costumbre actual es hacer directamente el esquema relacional. Eso supone perder información y, además, atarse a un modelo que, aunque sigue siendo el más popular con diferencia, empieza a tener serios rivales en las bases de datos de tipo <strong class="Negritta">NoSQL.</strong></p>
+    <hr class="HorizontalRule-1" />
+    <div class="_idFootnotes">
+        <div id="footnote-002" class="_idFootnote">
+            <p class="pie"><a class="_idFootnoteAnchor _idGenColorInherit" href="diseno-logico-relacional.html#footnote-002-backlink">1</a>&#9;Véase <a href="http://www.entitymodelling.org/"><span class="hyperlink">http://www.entitymodelling.org/</span></a></p>
+        </div>
+        <div id="footnote-001" class="_idFootnote">
+            <p class="pie"><a class="_idFootnoteAnchor _idGenColorInherit" href="diseno-logico-relacional.html#footnote-001-backlink">2</a>&#9;<em class="cursiva">Structured systems analysis and design method</em>, Análisis de sistemas estructurado y método de diseño</p>
+        </div>
+        <div id="footnote-000" class="_idFootnote">
+            <p class="pie"><a class="_idFootnoteAnchor _idGenColorInherit" href="diseno-logico-relacional.html#footnote-000-backlink">3</a>&#9;<strong class="Negritta">Clave externa, clave ajena, clave foránea, clave secundaria</strong> y <em class="cursiva">foreign key </em>son sinónimos</p>
+        </div>
+    </div>
+</div>
+
+</section>
+
+<nav>
+    <ul>
+        <li><a href="/">&gt; Volver a JorgeSanchez.net</a></li>
+    </ul>
+    
+    
+<ul>
+    <p>Manual de Gestión de Bases de Datos:</p>
+    <li><a href="sgbd.html">&gt; Sistemas Gestores de Bases de Datos</a></li>
+    <li><a href="entidad-relacion.html">&gt; Modelo Entidad/Relación</a></li>
+    <li><a href="modelo-relacional.html">&gt; Modelo Relacional</a></li>
+    <li><a href="diseno-logico-relacional.html">&gt; Diseño lógico de bases de datos relacionales</a></li>
+</ul>
+
+
+
+</nav>
+
+<script src="../../lib/jquery.min.js"></script>
+<script src="../../lib/jquery.easing.min.js"></script>
+<script src="../../lib/jquery.scrollTo.min.js"></script>
+<script src="../../lib/perfect-scrollbar.jquery.min.js"></script>
+<script src="../../js/manual.js?f=20170221"></script>
+<!--Analytics-->
+<script type="text/javascript">
+
+    var _gaq = _gaq || [];
+    _gaq.push(['_setAccount', 'UA-35972106-1']);
+    _gaq.push(['_setLocalRemoteServerMode']);
+    _gaq.push(['_trackPageview']);
+
+    (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+    })();
+
+</script>
+</body>
+</html>
+
